@@ -15,7 +15,8 @@ class Controller:
         pygame.init()
         pygame.joystick.init()
 
-        self.action_function_map = {}  # Map actions to their corresponding functions
+        # Map actions to their corresponding functions -> action: function
+        self.action_function_map = {}
 
         # Establishes joystick details if available
         joystick_count = pygame.joystick.get_count()
@@ -41,7 +42,7 @@ class Controller:
 
     def bind(self, action, func) -> None:
         # Binds a function to a specific action
-        self.action_function_map.get(action) == func
+        self.action_function_map[action] = func
 
     def handle_events(self) -> None:
 
@@ -53,8 +54,6 @@ class Controller:
             if event.type == pygame.QUIT:
                 pygame.quit()
                 exit()
-
-    # polls for inputs and check if it's connected to a movement action, if yes, change zero to 1 or -1 with respect to its index
 
     def read_gamepad(self, vec) -> None:
         InvertedAxis = []
@@ -109,15 +108,15 @@ class Controller:
         return np.clip(vec, -1.0, 1.0)    # Ensure values are between -1 and 1
 
 
+# * FOR TESTING PURPOSES ONLY
 if __name__ == "__main__":
     ctrls = Controller(0, config)
     running = True
-    clock = pygame.time.Clock()  # Create a clock object to manage the frame rate
+    clock = pygame.time.Clock()
 
     while running:
         ctrls.handle_events()
         vec = ctrls.vector()
-        # For testing, print the input vector to see the values being generated when keys are pressed.
         # should show a 6 element 1x6 array
         print(vec)
         clock.tick(10)  # Limit to 30 frames per second

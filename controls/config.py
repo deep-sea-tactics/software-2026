@@ -8,20 +8,20 @@
 # Each action: [primary, fallback]
 
 
-default_config = {
+config = {
     "Controller": {
         "Up":                           [4, None],
         "Down":                         [2, None],
-        "Strafe Left":                  [(0,(-1,0)), None],
-        "Strafe Right":                 [(0,(1,0)), None],
-        "Forward":                      [(0,(0,1)), None],
-        "Backward":                     [(0,(0,-1)), None],
-        "Yaw Left":                     [(2,-1), None],
-        "Yaw Right":                    [(2,1), None],
-        "Pitch Up":                     [(1,-1), None],
-        "Pitch Down":                   [(1,1), None],
-        "Roll Left":                    [(0,-1), None],
-        "Roll Right":                   [(0,1), None],
+        "Strafe Left":                  [(0, (-1, 0)), None],
+        "Strafe Right":                 [(0, (1, 0)), None],
+        "Forward":                      [(0, (0, 1)), None],
+        "Backward":                     [(0, (0, -1)), None],
+        "Yaw Left":                     [(2, -1), None],
+        "Yaw Right":                    [(2, 1), None],
+        "Pitch Up":                     [(1, -1), None],
+        "Pitch Down":                   [(1, 1), None],
+        "Roll Left":                    [(0, -1), None],
+        "Roll Right":                   [(0, 1), None],
         "Arm Open":                     [0, None],
         "Arm Close":                    [10, None],
         "Take Photo":                   [1, None],
@@ -46,16 +46,16 @@ default_config = {
 }
 
 ACTION_TO_DOF = {
-    "Forward":        ("surge",  1.0),
-    "Backward":       ("surge", -1.0),
-    "Strafe Left":    ("sway",  -1.0),
-    "Strafe Right":   ("sway",   1.0),
-    "Up":             ("heave",  1.0),
-    "Down":           ("heave", -1.0),
-    "Roll Left":      ("roll",  -1.0),
-    "Roll Right":     ("roll",   1.0),
-    "Pitch Up":       ("pitch",  1.0),
-    "Pitch Down":     ("pitch", -1.0),
-    "Yaw Left":       ("yaw",   -1.0),
-    "Yaw Right":      ("yaw",    1.0),
+    "Forward":        (0,  1.0),
+    "Backward":       (0, -1.0),
+    "Strafe Left":    (1,  -1.0),
+    "Strafe Right":   (1,   1.0),
+    "Up":             (2,  1.0),
+    "Down":           (2, -1.0),
+    "Roll Left":      (3,  -1.0),
+    "Roll Right":     (3,   1.0),
+    "Pitch Up":       (4,  1.0),
+    "Pitch Down":     (4, -1.0),
+    "Yaw Left":       (5,   -1.0),
+    "Yaw Right":      (5,    1.0)
 }

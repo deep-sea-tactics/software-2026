@@ -64,14 +64,14 @@ class Controller:
             if abs(raw) > 0.1:  # deadzone
                 direction = 1 if raw > 0 else -1
                 input_key = (axis, direction)
-                action = self.search("Controller", input_key)
+                action = self.search(self.config_file["Controller"], input_key)
                 if action != None and action in ACTION_TO_DOF:
                     idx, scale = ACTION_TO_DOF.get(action)
                     vec[idx] += raw
 
         for btn in range(self.controller.get_numbuttons()):
             if self.controller.get_button(btn):
-                action = self.search("Controller", btn)
+                action = self.search(self.config_file["Controller"], btn)
                 if action != None and action in ACTION_TO_DOF:
                     idx, scale = ACTION_TO_DOF.get(action)
                     vec[idx] += scale
@@ -83,7 +83,8 @@ class Controller:
                     continue
                 elif value == direction:
                     input_key = (hat, direction)
-                    action = self.search("Controller", input_key)
+                    action = self.search(
+                        self.config_file["Controller"], input_key)
                     if action != None and action in ACTION_TO_DOF:
                         idx, scale = ACTION_TO_DOF.get(action)
                         vec[idx] += scale

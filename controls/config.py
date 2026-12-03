@@ -45,6 +45,10 @@ config = {
     }
 }
 
+# this is used for the 1x6 vector that is sent to the thruster system
+# this follows the order of the thruster matrix, which is [Surge, Sway, Heave, Roll, Pitch, Yaw]
+# basically [forward/backward, left/right, up/down, roll, pitch, yaw]
+
 ACTION_TO_DOF = {
     "Forward":        (0,  1.0),
     "Backward":       (0, -1.0),

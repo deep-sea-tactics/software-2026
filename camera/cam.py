@@ -18,21 +18,25 @@ This file is ran on the RPI to establish the Flask server
 import io
 import cv2
 
-cap = cv2.VideoCapture(0) # change this based on ip address of camera feed (ie. 0 for local webcam, or for rpi cam feed, use the ip address of the rpi followed by the port number)
+# change this based on ip address of camera feed (ie. 0 for local webcam, or for rpi cam feed, use the ip address of the rpi followed by the port number)
+cap = cv2.VideoCapture(0)
+
 
 class Camera:
     '''Controls general camera functions'''
+
     def __init__(self, source):
         self.cap = cv2.VideoCapture(source)
 
     def get_frame(self):
         '''Get and display a video frame'''
+        # return state (bool) and frame (data) from the camera
         ret, frame = self.cap.read()
 
-        if not ret:
+        if ret == False:
             print("Can't receive frame (stream end?). Exiting ...")
             return None
-        
+
         cv2.imshow('ROV CAM FEED', frame)
 
     def release(self):
@@ -48,7 +52,7 @@ if __name__ == "__main__":
         ret, frame = cam.cap.read()
 
         cam.get_frame()
-        
+
         if key == ord('s'):
             # Save to file
             cv2.imwrite('frozen_pic.jpg', frame)
@@ -59,7 +63,7 @@ if __name__ == "__main__":
         if key == ord('q'):
             cam.release()
             break
-        
+
 
 ''' 
 Unused Flask Solution
@@ -93,9 +97,3 @@ if __name__ == "__main__":
 
 # Endpoint: http://192.168.0.2:5001/video_feed
 '''
-
-
-
-
-
-
